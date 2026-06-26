@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOL Candle Runner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="Market game status">
+        <div class="brand-lockup">
+          <span class="signal-dot" id="connectionDot" aria-hidden="true"></span>
+          <div>
+            <h1>SOL Candle Runner</h1>
+            <p id="feedStatus">Connecting to live Solana markets</p>
+          </div>
+        </div>
+
+        <section class="ticker-strip" aria-label="Live Solana quotes">
+          <article class="ticker-tile" id="feedTile0">
+            <span class="feed-name">SOL-USD</span>
+            <strong class="feed-price">$--</strong>
+            <span class="feed-move">--</span>
+          </article>
+          <article class="ticker-tile score-tile">
+            <span>Score</span>
+            <strong id="scoreValue">0</strong>
+            <span id="streakValue">x1</span>
+          </article>
+          <article class="ticker-tile energy-tile">
+            <span>Shield</span>
+            <strong id="shieldValue">100</strong>
+            <span id="riskValue">Risk --</span>
+          </article>
+        </section>
+      </header>
+
+      <section class="game-stage" aria-label="Playable 3D Solana candle game">
+        <div class="stage-toolbar" aria-label="Game controls">
+          <div class="control-cluster">
+            <button class="icon-button" id="playButton" type="button" aria-label="Play or pause" title="Play or pause">
+              <i data-lucide="pause"></i>
+            </button>
+            <button class="icon-button" id="resetButton" type="button" aria-label="Reset run" title="Reset run">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+
+          <div class="control-cluster lane-switcher focused-market" aria-label="Focused market">
+            <span id="activeLaneLabel">SOL-USD</span>
+          </div>
+
+          <label class="slider-control" aria-label="Difficulty">
+            <i data-lucide="gauge"></i>
+            <input id="difficultySlider" type="range" min="1" max="3" value="2" step="1" />
+          </label>
+        </div>
+
+        <div class="arena-wrap">
+          <div id="arenaChart" class="arena-chart" aria-label="Highcharts 3D candle arena"></div>
+          <div class="runway-overlay" id="runwayOverlay" aria-hidden="true">
+            <div class="horizon-line"></div>
+            <div class="speed-lines"></div>
+            <div class="first-person-track" id="firstPersonTrack"></div>
+            <div class="cockpit-frame">
+              <span class="cockpit-grip cockpit-grip-left"></span>
+              <span class="cockpit-dash"></span>
+              <span class="cockpit-grip cockpit-grip-right"></span>
+            </div>
+            <div class="impact-flash" id="impactFlash"></div>
+          </div>
+          <div class="cursor-rail" id="cursorRail" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="market-deck" aria-label="Highcharts Stock OHLC candles">
+        <div id="stockChart" class="stock-chart"></div>
+      </section>
+    </main>
+
+    <script src="https://code.highcharts.com/stock/highstock.js"></script>
+    <script src="https://code.highcharts.com/highcharts-3d.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
